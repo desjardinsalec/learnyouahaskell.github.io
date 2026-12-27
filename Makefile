@@ -32,7 +32,8 @@ nix-build:
 nix-site: nix-build
 	result/bin/site build
 
-nix-check-ghci: nix-build
+nix-check-ghci:
+	nix-build --arg runTests true
 	PATH="$$(nix-build --no-out-link -A ghci)/bin:$$PATH" result/bin/site check-ghci
 
 nix-clean:
